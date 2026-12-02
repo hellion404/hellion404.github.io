@@ -288,14 +288,14 @@ hr.rule{
   background:linear-gradient(90deg,#6d0a0a,var(--red));
 }
 .win-body{
-  aspect-ratio:16/9;
+  aspect-ratio:3/2;
   display:grid; place-items:center;
   margin:4px;
   background:#000;
   border:2px inset var(--steel);
   text-align:center;
 }
-.win-body iframe,.win-body video{width:100%;height:100%;border:0;display:block}
+.win-body iframe,.win-body video{width:100%;height:100%;border:0;display:block;background:#000}
 
 /* ---------- other works ---------- */
 .works{width:100%;margin-top:14px;border:3px ridge var(--steel);border-collapse:separate;border-spacing:2px}
@@ -311,6 +311,11 @@ hr.rule{
 .works .w-read{white-space:nowrap;font:bold 13px var(--chrome)}
 
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.gallery .frame{margin:0}
+.gallery .wide{grid-column:1/-1}
+.g-title{display:block;font:bold 14px/1.4 var(--chrome);font-style:normal;color:var(--flame)}
+
 .slot{
   aspect-ratio:1/1;
   display:grid; place-items:center;
@@ -416,6 +421,7 @@ hr.rule{
   .pic-follows{position:static}
   .mugshot{float:none;width:200px;margin:0 0 16px}
   .thumbs,.slots{grid-template-columns:1fr 1fr}
+  .gallery{grid-template-columns:1fr}
   .works,.works tbody,.works tr,.works td{display:block}
   .works thead{display:none}
   .works tr{margin-bottom:6px}
@@ -503,16 +509,16 @@ hr.rule{
 
         <h3 class="sub">Video introduction</h3>
         <!--
-          VIDEO: replace the <p class="todo-block">…</p> inside .win-body with your embed.
-          YouTube example:
-            <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" title="Video introduction from Nate Langley" allowfullscreen></iframe>
-          Or a file you upload to this repo:
-            <video src="intro.mp4" controls></video>
+          VIDEO: the intro plays from intro.mp4, with intro-poster.jpg
+          shown before it starts. To swap in a new video, replace those two files.
         -->
         <div class="win">
-          <div class="win-bar">nate_intro.mov</div>
+          <div class="win-bar">nate_intro.mp4</div>
           <div class="win-body">
-            <p class="todo-block" style="margin:0">Under construction: my 1 to 3 minute video introduction goes here.</p>
+            <video controls playsinline preload="metadata" poster="intro-poster.jpg" aria-label="Video introduction from Nate Langley">
+              <source src="intro.mp4" type="video/mp4">
+              Your browser can't play this video. <a href="intro.mp4">Download it instead</a>.
+            </video>
           </div>
         </div>
 
@@ -679,16 +685,23 @@ hr.rule{
 
         <h3 class="sub">More art</h3>
         <!--
-          To add a piece, replace a <div class="slot">…</div> with:
-            <figure class="frame">
-              <a href="FILE.jpg" target="_blank" rel="noopener"><img src="FILE.jpg" alt="Describe the piece"></a>
-              <figcaption>Title, medium, year</figcaption>
-            </figure>
+          To add a piece, copy one <figure>…</figure> below, swap in the new file
+          name, title and details, and upload the image next to index.html.
+          Add class="frame wide" to make a landscape piece span the full width.
         -->
-        <div class="slots">
-          <div class="slot">Under construction: more art coming soon</div>
-          <div class="slot">Under construction: more art coming soon</div>
-          <div class="slot">Under construction: more art coming soon</div>
+        <div class="gallery">
+          <figure class="frame wide">
+            <a href="hurt.jpg" target="_blank" rel="noopener"><img src="hurt.jpg" width="1500" height="1030" loading="lazy" alt="An etching printed in black on red. A goose stretches its neck toward a pair of legs in work boots, with a speech bubble that says HONK!"></a>
+            <figcaption><span class="g-title">Hurt</span>Etching, printed in black and red. Edition of 4. 11 &times; 15 in.</figcaption>
+          </figure>
+          <figure class="frame">
+            <a href="ultramarines.jpg" target="_blank" rel="noopener"><img src="ultramarines.jpg" width="1126" height="1500" loading="lazy" alt="A graphite drawing of two armored Warhammer miniatures on round bases, one raising a chainsword, posed in front of a mesh cup full of brushes and markers."></a>
+            <figcaption><span class="g-title">Ultramarines</span>Graphite on paper. 14 &times; 11 in.</figcaption>
+          </figure>
+          <figure class="frame">
+            <a href="untitled.jpg" target="_blank" rel="noopener"><img src="untitled.jpg" width="1130" height="1500" loading="lazy" alt="A graphite still life of a dark glass bottle, a large many-sided block, a small bowl and draped cloth on a tabletop."></a>
+            <figcaption><span class="g-title">Untitled</span>Graphite on paper. 14 &times; 11 in.</figcaption>
+          </figure>
         </div>
 
         <p class="pager"><a href="#pet">&lt;&lt; Back: Pet</a><a href="#about">Next: About and resume &gt;&gt;</a></p>
